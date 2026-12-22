@@ -1,0 +1,12 @@
+[package]
+name = "bonc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = "4.6.10"
+bon-target = { path = "../bon-target/" }
+bon-common = { path = "../bon-common/" }
+bon-ast    = { path = "../bon-ast/" }
+bon-parser = { path = "../bon-parser/" }
+bon-diagnostic = { path = "../bon-diagnostic/" }

@@ -1,0 +1,4 @@
+[workspace]
+resolver = "1"
+members = ["crates/bon-ast", "crates/bon-common", "crates/bon-diagnostic","crates/bon-parser", "crates/bon-semantics", "crates/bon-target","crates/bonc"]
+default-members = ["crates/bonc"]

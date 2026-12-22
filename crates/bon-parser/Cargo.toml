@@ -1,0 +1,9 @@
+[package]
+name = "bon-parser"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bon-common = { path = "../bon-common/" }
+bon-ast    = { path = "../bon-ast/" }
+bon-diagnostic = { path = "../bon-diagnostic/" }
