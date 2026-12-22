@@ -1,0 +1,37 @@
+mod root::meta;
+mod root::compiler::SourceLocation;
+
+pub mod traits
+{
+    pub trait Clone {
+        fn clone(&self) -> Self {
+            let info = meta::typeInfo(Self);
+            let mut other: Self = undefined;
+
+            let mut src: *Self = &self;
+            let mut dst: *mut Self = &mut other;
+
+            for member in info.members {
+                if !meta::implementsTrait(member.type_info, Clone) {
+                    #[compiler_error(
+                        format(
+                            "Type `{}` cannot default-implement `Clone` because field `{}` does not implement `Clone`",
+                            meta::typeName(info),
+                            member.name,
+                        ),
+                    )];
+                }
+
+                let mut ptr = dst.add(member.offsetInBytes);
+                ptr.write(meta::callMethodOnValue(
+                    src.add(member.offsetInBytes),
+                    member.type_info,
+                    "clone",
+                    [],
+                ));
+            }
+
+            other
+        }
+    }
+}

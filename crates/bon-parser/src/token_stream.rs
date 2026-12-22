@@ -9,7 +9,7 @@ pub struct TokenStream<'a, 'source>
     lexer: Lexer<'source>,
     cursor: usize,
     tokens: Vec<Token>,
-    diagnostics: &'a mut DiagnosticEngine,
+    pub diagnostics: &'a mut DiagnosticEngine,
 }
 
 impl<'a, 'source> TokenStream<'a, 'source>

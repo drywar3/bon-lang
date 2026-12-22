@@ -9,10 +9,14 @@ pub enum Severity
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(usize)]
 pub enum DiagnosticCode
 {
     NoCode,
     UnmatchedDelimiter,
+    InvalidToken,
+    VarDeclWithNoInit,
+    MissingName,
 }
 
 #[derive(Debug, Clone)]

@@ -1,0 +1,103 @@
+
+struct Person {
+    name: string;
+    age: i32;
+}
+
+impl Person {
+    fn new(name: string, age: i32) -> Self {
+        Self {
+            name,
+            age,
+        }
+    }
+}
+
+fn regularFunction(a: i32) -> i32 {
+    a // trailing return
+}
+
+fn swap<T>(a: *mut T, b: *mut T) {
+    if a == b { return; }
+    let tmp = *a;
+    // `a` is of type *mut T so we have to dereference it to assign to it.
+    *a = *b;
+    *b = tmp;
+}
+
+fn foreach<Item>(xs: &[Item], f: fn(&Item)) {
+    for x in xs {
+        f(x);
+    }
+}
+
+enum Shape {
+    Circle(f32);
+    Rect { length: f32; breadth: f32 };
+    Triangle { base: f32, height: f32 };
+}
+
+fn main() {
+    foreach(&[10, 20, 30, 40], |x| printf(c"x = %d\n", *x));
+
+    let dog = Dog {};
+    let _cat = Cat {};
+
+    examineSounds(&dog);
+    examineSoundsRuntime(&dog);
+}
+
+#[external]
+#[no_mangle]
+fn printf(fmt: *const i8, args...) -> i32;
+
+struct Dog {}
+struct Cat {}
+
+impl Speaks for Dog {
+    fn sound(&self) { printf(c"bark!\n"); }
+}
+
+impl Speaks for Cat {
+    fn sound(&self) { printf(c"meow!\n"); }
+}
+
+trait Speaks {
+    fn sound(&self) {
+        printf(c"inaudible...\n");
+    }
+}
+
+fn examineSounds<T: Speaks>(x: &T)
+{
+    x.sound()
+}
+
+fn examineSoundsRuntime(x: &dyn Speaks) {
+    x.sound()
+}
+
+fn print(comptime fmt: str, args...) {
+    comptime loop {
+        comptime let mut x = 0;
+        comptime if fmt[0..4] == "Here" {
+            let arg = args[x++];
+            let info = arg.typeInfo;
+            match info.kind {
+                TypeInfoKind::Struct => printf(c"%s{}", (info._type as *TypeInfoStruct).name);
+                TypeInfoKind::Integer => {
+                    let intType = info._type as *TypeInfoInteger;
+                    match (intType.signed, intType.bits) {
+                        (true, _)  => printf("%lld", *(arg.value as *i64));
+                        _          => printf("%llu", *(arg.value as *u64));
+                    }
+                }
+                _ => printf("unknown");
+            }
+            fmt = fmt[4..];
+        } else {
+            printf("%.1s", fmt[0..]);
+            fmt = fmt[1..];
+        }
+    }
+}

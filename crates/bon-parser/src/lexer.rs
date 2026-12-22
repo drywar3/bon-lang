@@ -30,6 +30,9 @@ static KEYWORD: &[(&'static str, TokenKind)] = &[
     ("struct", TokenKind::KwStruct), ("enum", TokenKind::KwEnum),
     ("break", TokenKind::KwBreak),   ("continue", TokenKind::KwContinue),
     ("union", TokenKind::KwUnion),   ("defer", TokenKind::KwDefer),
+    ("fn", TokenKind::KwFn),         ("let", TokenKind::KwLet),
+    ("const", TokenKind::KwConst),   ("comptime", TokenKind::KwComptime),
+    ("mut", TokenKind::KwMut)
 ];
 
 static SYMBOLS: &[(&'static str, TokenKind)] = &[
@@ -38,7 +41,7 @@ static SYMBOLS: &[(&'static str, TokenKind)] = &[
 
     ("<=", TokenKind::OpLessEqual),  (">=", TokenKind::OpGreaterEqual),
     ("&&", TokenKind::OpLogAnd),     ("||", TokenKind::OpLogOr),
-    ("==", TokenKind::OpEquals),
+    ("==", TokenKind::OpEquals),     ("!=", TokenKind::OpNotEquals),
 
     ("+", TokenKind::OpAdd),         ("-", TokenKind::OpSub),
     ("*", TokenKind::OpStar),        ("/", TokenKind::OpSlash),

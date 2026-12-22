@@ -16,6 +16,11 @@ pub enum TokenKind
     KwStruct,
     KwEnum,
     KwUnion,
+    KwFn,
+    KwLet,
+    KwMut,
+    KwConst,
+    KwComptime,
 
     // Operators
     OpAdd,
@@ -24,6 +29,7 @@ pub enum TokenKind
     OpSlash,
     OpAssign,
     OpEquals,
+    OpNotEquals,
     OpBitOr,
     OpBitAnd,
     OpLogOr,
@@ -121,6 +127,16 @@ impl Delimiter
             Self::Brace   => '}',
             Self::Paren   => ')',
             Self::Bracket => ']'
+        }
+    }
+}
+
+impl TokenKind
+{
+    pub(crate) fn to_string(&self) -> String
+    {
+        match self {
+            _ => format!("TODO({:?})", self)
         }
     }
 }

@@ -1,9 +1,5 @@
 use bon_common::source::SourceId;
-use crate::nodes::Node;
-
-
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct NodeId(pub usize);
+use crate::nodes::{Node, NodeId};
 
 #[derive(Debug, Clone)]
 pub struct Program

@@ -1,7 +1,7 @@
 
 use crate::source::SourceId;
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct SourceLocation
 {
     pub id: SourceId,
